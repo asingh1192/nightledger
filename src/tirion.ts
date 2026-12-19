@@ -15,6 +15,9 @@ export interface TirionResult {
   ok: boolean;
   finalText: string;
   raw: string;
+  costUsd?: number;
+  tokensIn?: number;
+  tokensOut?: number;
 }
 
 export async function runTirionFix(options: { cwd: string; issue: SonarIssue; timeoutMs?: number; execFn?: ExecFn }): Promise<TirionResult> {
@@ -34,6 +37,9 @@ export async function runTirionFix(options: { cwd: string; issue: SonarIssue; ti
       return {
         ok: result.status === 'success' || result.status === 'completed',
         finalText: result.final_text || result.finalText || '',
+        costUsd: result.cost_usd || result.costUsd,
+        tokensIn: result.tokens_in || result.tokensIn,
+        tokensOut: result.tokens_out || result.tokensOut,
         raw: stdout
       };
     } catch {

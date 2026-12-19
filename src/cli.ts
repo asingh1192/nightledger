@@ -36,20 +36,32 @@ async function scout() {
     } else if (classification.verdict === 'REFUSE') {
       refused++;
       appendEntry(runDir, { 
-        event: 'fix-refused', 
+        event: 'issue-classified', 
         issueKey: issue.key, 
         family: classification.family, 
         verdict: 'REFUSE', 
         detail: `Issue ${issue.key} classified as REFUSE: ${classification.reason}` 
       });
+      appendEntry(runDir, { 
+        event: 'fix-refused', 
+        issueKey: issue.key, 
+        family: classification.family, 
+        reason: classification.reason 
+      });
     } else {
       parked++;
       appendEntry(runDir, { 
-        event: 'issue-parked', 
+        event: 'issue-classified', 
         issueKey: issue.key, 
         family: classification.family, 
         verdict: 'PARK', 
         detail: `Issue ${issue.key} classified as PARK: ${classification.reason}` 
+      });
+      appendEntry(runDir, { 
+        event: 'issue-parked', 
+        issueKey: issue.key, 
+        family: classification.family, 
+        reason: classification.reason 
       });
     }
 
@@ -89,7 +101,14 @@ async function night() {
       await execFn('git', ['checkout', '-B', branch], { cwd: targetDir, timeoutMs: 30000 });
       
       const result = await runTirionFix({ cwd: targetDir, issue, execFn });
-      appendEntry(runDir, { event: 'fix-attempted', issueKey: issue.key, detail: result.finalText });
+      appendEntry(runDir, { 
+        event: 'fix-attempted', 
+        issueKey: issue.key, 
+        detail: result.finalText,
+        costUsd: result.costUsd || 0,
+        tokensIn: result.tokensIn || 0,
+        tokensOut: result.tokensOut || 0
+      });
       
       const proof = await verifyFix({ cwd: targetDir, testCommand: ['npm', 'test'], execFn });
       if (proof.ok) {
@@ -114,9 +133,23 @@ async function night() {
         try { await execFn('git', ['branch', '-D', branch], { cwd: targetDir, timeoutMs: 30000 }); } catch {}
       }
     } else if (classification.verdict === 'REFUSE') {
-      appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, family: classification.family, detail: classification.reason });
+      appendEntry(runDir, { 
+        event: 'issue-classified', 
+        issueKey: issue.key, 
+        family: classification.family, 
+        verdict: 'REFUSE', 
+        detail: `Issue ${issue.key} classified as REFUSE: ${classification.reason}` 
+      });
+      appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, family: classification.family, reason: classification.reason });
     } else {
-      appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, family: classification.family, detail: classification.reason });
+      appendEntry(runDir, { 
+        event: 'issue-classified', 
+        issueKey: issue.key, 
+        family: classification.family, 
+        verdict: 'PARK', 
+        detail: `Issue ${issue.key} classified as PARK: ${classification.reason}` 
+      });
+      appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, family: classification.family, reason: classification.reason });
     }
   }
 
