@@ -1,6 +1,6 @@
 import * as assert from 'node:assert';
 import { describe, it } from 'node:test';
-import { classifyIssue } from '../src/policy';
+import { classifyIssue } from '../src/policy.js';
 
 describe('policy.ts', () => {
   it('classifies sensitive paths as PARK', () => {

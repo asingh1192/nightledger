@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { appendEntry, readLedger, summarize } from '../src/ledger.ts';
+import { appendEntry, readLedger, summarize } from '../src/ledger.js';
 
 test('ledger audit log', async (t) => {
   const tempDir = mkdtempSync(join(tmpdir(), 'ledger-test-'));

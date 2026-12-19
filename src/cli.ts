@@ -1,5 +1,5 @@
 import { fetchOpenIssues, SonarClientOptions, filePathOf } from './sonar.js';
-import { branchNameForIssue, createDraftPr, checkoutBranch, commitAndPush } from './git.js';
+import { branchNameForIssue, createDraftPr, checkoutBranch, commitAndPush, findOpenPr } from './git.js';
 import { runTirionFix } from './tirion.js';
 import { verifyFix } from './verifier.js';
 import { classifyIssue } from './policy.js';
@@ -46,7 +46,7 @@ async function scout() {
         event: 'fix-refused', 
         issueKey: issue.key, 
         family: classification.family, 
-        reason: classification.reason 
+        detail: classification.reason 
       });
     } else {
       parked++;
@@ -61,7 +61,7 @@ async function scout() {
         event: 'issue-parked', 
         issueKey: issue.key, 
         family: classification.family, 
-        reason: classification.reason 
+        detail: classification.reason 
       });
     }
 
@@ -88,8 +88,6 @@ async function night() {
 
   const issues = await fetchOpenIssues({ projectKey });
   
-  const issues = await fetchOpenIssues({ projectKey });
-  
   try {
     // Checkout main
     await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
@@ -107,11 +105,11 @@ async function night() {
             event: 'issue-parked', 
             issueKey: issue.key, 
             family: classification.family, 
-            reason: `Already has open PR: ${openPrUrl}` 
+            detail: `Already has open PR: ${openPrUrl}` 
           });
           continue;
         }
-  
+
         try {
           await execFn('git', ['checkout', '-B', branch], { cwd: targetDir, timeoutMs: 30000 });
           
@@ -125,7 +123,7 @@ async function night() {
             tokensOut: result.tokensOut || 0
           });
           
-          const proof = await verifyFix({ cwd: targetDir, testCommand: ['npm', 'run', 'typecheck'], execFn });
+          const proof = await verifyFix({ cwd: targetDir, testCommand: ['npm', 'test'], execFn });
           if (proof.ok) {
             appendEntry(runDir, { 
               event: 'fix-verified', 
@@ -149,7 +147,6 @@ async function night() {
           await execFn('git', ['clean', '-fd'], { cwd: targetDir, timeoutMs: 30000 });
           await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
           try { await execFn('git', ['branch', '-D', branch], { cwd: targetDir, timeoutMs: 30000 }); } catch {}
-          continue;
         }
       } else if (classification.verdict === 'REFUSE') {
         appendEntry(runDir, { 
@@ -159,7 +156,7 @@ async function night() {
           verdict: 'REFUSE', 
           detail: `Issue ${issue.key} classified as REFUSE: ${classification.reason}` 
         });
-        appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, family: classification.family, reason: classification.reason });
+        appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, family: classification.family, detail: classification.reason });
       } else {
         appendEntry(runDir, { 
           event: 'issue-classified', 
@@ -168,7 +165,7 @@ async function night() {
           verdict: 'PARK', 
           detail: `Issue ${issue.key} classified as PARK: ${classification.reason}` 
         });
-        appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, family: classification.family, reason: classification.reason });
+        appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, family: classification.family, detail: classification.reason });
       }
     }
   } finally {
@@ -177,6 +174,7 @@ async function night() {
     const reportPath = writeMorningReport(runDir);
     console.log(`Night run finished. Report: ${reportPath}`);
   }
+}
 
 if (process.argv[2] === 'scout') {
   scout().catch((err) => {

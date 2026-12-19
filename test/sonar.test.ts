@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import { fetchOpenIssues, filePathOf, SonarIssue } from '../src/sonar';
+import { fetchOpenIssues, filePathOf, SonarIssue } from '../src/sonar.js';
 
 describe('sonar client', () => {
   it('should fetch open issues', async () => {
