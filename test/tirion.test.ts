@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { buildFixPrompt, runTirionFix, type ExecFn } from '../src/tirion.js';
+import { buildFixPrompt, runTirionFix, type ExecFn, findNested } from '../src/tirion.js';
 import type { SonarIssue } from '../src/sonar.js';
 
 test('buildFixPrompt includes required fields', () => {
@@ -58,4 +58,18 @@ test('runTirionFix handles exec rejection', async () => {
   const result = await runTirionFix({ cwd: '/tmp', issue, execFn: fakeExec });
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.finalText, 'failed');
+});
+
+test('findNested finds values at different depths', () => {
+  const usage = {
+    usage: {
+      prompt_tokens: 100,
+      completion_tokens: 50
+    },
+    cost_usd: 0.01
+  };
+  assert.strictEqual(findNested(usage, ['prompt_tokens']), 100);
+  assert.strictEqual(findNested(usage, ['completion_tokens']), 50);
+  assert.strictEqual(findNested(usage, ['cost_usd']), 0.01);
+  assert.strictEqual(findNested(usage, ['nonexistent']), undefined);
 });

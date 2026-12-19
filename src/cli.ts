@@ -95,9 +95,17 @@ async function night() {
   
     let fixedCount = 0;
     for (const issue of issues) {
-      if (fixedCount >= maxFixes) break;
       const classification = classifyIssue(issue);
       if (classification.verdict === 'SAFE') {
+        if (fixedCount >= maxFixes) {
+          appendEntry(runDir, { 
+            event: 'issue-parked', 
+            issueKey: issue.key, 
+            family: classification.family, 
+            detail: `Max fixes reached: ${fixedCount}` 
+          });
+          continue;
+        }
         const branch = branchNameForIssue(issue.key);
         const openPrUrl = await findOpenPr(targetDir, branch, execFn);
         if (openPrUrl) {
@@ -111,6 +119,7 @@ async function night() {
         }
 
         try {
+          await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
           await execFn('git', ['checkout', '-B', branch], { cwd: targetDir, timeoutMs: 30000 });
           
           const result = await runTirionFix({ cwd: targetDir, issue, execFn });

@@ -58,7 +58,12 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
           appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: classification.reason });
         }
       }
-      return { safe, refused, parked, total: issues.length };
+      return {
+        safe: safe as any,
+        refused,
+        parked,
+        total: issues.length,
+      };
     },
   });
 
@@ -68,7 +73,7 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
     inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
     annotations: { readOnly: false, destructive: false, idempotent: true, risk: 'medium', approval: { mode: 'never' } },
     async execute(input) {
-      const prev = (input.content ?? input) as { safe: SonarIssue[]; refused: number; parked: number; total: number };
+      const prev = (input.content ?? (input as unknown)) as { safe: SonarIssue[]; refused: number; parked: number; total: number };
       const limit = Math.min(prev.safe.length, maxFixes);
       const attempted: { key: string; ok: boolean }[] = [];
 
@@ -82,7 +87,7 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
         });
         attempted.push({ key: issue.key, ok: res.ok });
       }
-      return { attempted, refused: prev.refused, parked: prev.parked };
+      return { attempted, refused: prev.refused, parked: prev.parked } as any;
     },
   });
 

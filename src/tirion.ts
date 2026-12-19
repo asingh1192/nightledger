@@ -20,6 +20,20 @@ export interface TirionResult {
   tokensOut?: number;
 }
 
+export function findNested(obj: any, keys: string[]): number | undefined {
+  if (typeof obj !== 'object' || obj === null) return undefined;
+  for (const key of keys) {
+    if (Object.prototype.hasOwnProperty.call(obj, key) && typeof obj[key] === 'number') {
+      return obj[key];
+    }
+  }
+  for (const value of Object.values(obj)) {
+    const found = findNested(value, keys);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+}
+
 export async function runTirionFix(options: { cwd: string; issue: SonarIssue; timeoutMs?: number; execFn?: ExecFn }): Promise<TirionResult> {
   const { cwd, issue, timeoutMs = 300000, execFn = async (cmd, args, opts) => execFileAsync(cmd, args, { cwd: opts.cwd, timeout: opts.timeoutMs }) } = options;
 
@@ -34,12 +48,17 @@ export async function runTirionFix(options: { cwd: string; issue: SonarIssue; ti
 
     try {
       const result = JSON.parse(stdout);
+      
+      const costKeys = ['costUsd', 'cost_usd', 'total_cost_usd', 'estimated_cost_usd'];
+      const inKeys = ['tokensIn', 'input_tokens', 'prompt_tokens'];
+      const outKeys = ['tokensOut', 'output_tokens', 'completion_tokens'];
+      
       return {
         ok: result.status === 'success' || result.status === 'completed',
         finalText: result.final_text || result.finalText || '',
-        costUsd: result.cost_usd || result.costUsd,
-        tokensIn: result.tokens_in || result.tokensIn,
-        tokensOut: result.tokens_out || result.tokensOut,
+        costUsd: findNested(result, costKeys) || 0,
+        tokensIn: findNested(result, inKeys) || 0,
+        tokensOut: findNested(result, outKeys) || 0,
         raw: stdout
       };
     } catch {
