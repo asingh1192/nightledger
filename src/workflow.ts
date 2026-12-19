@@ -1,3 +1,4 @@
+import { writeMorningReport } from './report.js';
 import {
   createOmega,
   defineWorkflow,
@@ -12,7 +13,9 @@ import {
 import { SonarIssue, fetchOpenIssues } from './sonar.js';
 import { classifyIssue, CAPS } from './policy.js';
 import { appendEntry, readLedger, summarize } from './ledger.js';
-import { runTirionFix } from './tirion.js';
+import { runTirionFix, ExecFn } from './tirion.js';
+import { branchNameForIssue, findOpenPr, createDraftPr, commitAndPush, diffStats } from './git.js';
+import { verifyFix } from './verifier.js';
 
 export interface NightDeps {
   projectKey: string;
@@ -20,11 +23,28 @@ export interface NightDeps {
   runDir: string;
   fetchIssues?: typeof fetchOpenIssues;
   runFix?: typeof runTirionFix;
+  execFn?: ExecFn;
   maxFixes?: number;
+  sleepFn?: (ms: number) => Promise<void>;
+  paceMs?: number;
 }
 
 export function buildNightLedgerWorkflow(deps: NightDeps) {
-  const { projectKey, targetDir, runDir, fetchIssues = fetchOpenIssues, runFix = runTirionFix, maxFixes = CAPS.maxFixesPerNight } = deps;
+  const { 
+    projectKey, 
+    targetDir, 
+    runDir, 
+    fetchIssues = fetchOpenIssues, 
+    runFix = runTirionFix, 
+    execFn = async (cmd, args, opts) => {
+      const { execFile } = await import('node:child_process');
+      const { promisify } = await import('node:util');
+      return promisify(execFile)(cmd, args, { cwd: opts.cwd, timeout: opts.timeoutMs });
+    },
+    maxFixes = CAPS.maxFixesPerNight,
+    sleepFn = async (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    paceMs = 75000
+  } = deps;
 
   const scoutTool = tool({
     name: 'scout',
@@ -75,18 +95,56 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
     async execute(input) {
       const prev = (input.content ?? (input as unknown)) as { safe: SonarIssue[]; refused: number; parked: number; total: number };
       const limit = Math.min(prev.safe.length, maxFixes);
-      const attempted: { key: string; ok: boolean }[] = [];
+      const attempted: { issue: SonarIssue; branch: string; family: string }[] = [];
 
       for (let i = 0; i < limit; i++) {
+        if (i > 0) await sleepFn(paceMs);
         const issue = prev.safe[i];
-        const res = await runFix({ cwd: targetDir, issue });
+        const branch = branchNameForIssue(issue.key);
+        
+        const existingPr = await findOpenPr(targetDir, branch, execFn);
+        if (existingPr) {
+          appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: 'Already has PR: ' + existingPr });
+          continue;
+        }
+
+        await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
+        await execFn('git', ['checkout', '-B', branch], { cwd: targetDir, timeoutMs: 30000 });
+        
+        const res = await runFix({ cwd: targetDir, issue, execFn });
+        
         appendEntry(runDir, {
           event: 'fix-attempted',
           issueKey: issue.key,
+          family: classifyIssue(issue).family,
+          costUsd: res.costUsd,
+          tokensIn: res.tokensIn,
+          tokensOut: res.tokensOut,
           detail: `ok:${res.ok} ${res.finalText}`,
         });
-        attempted.push({ key: issue.key, ok: res.ok });
+
+        if (res.ok) {
+          const stats = await diffStats(targetDir, 'HEAD', execFn);
+          if (stats.files.length === 0) {
+            appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: 'no-change' });
+            await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
+            await execFn('git', ['branch', '-D', branch], { cwd: targetDir, timeoutMs: 30000 });
+            continue;
+          }
+          await execFn('git', ['add', '-A'], { cwd: targetDir, timeoutMs: 30000 });
+          await execFn('git', ['commit', '-m', `fix(sonar): ${classifyIssue(issue).family}`], { cwd: targetDir, timeoutMs: 30000 });
+          await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
+          attempted.push({ issue, branch, family: classifyIssue(issue).family });
+        } else {
+          // Cleanup
+          await execFn('git', ['checkout', '--', '.'], { cwd: targetDir, timeoutMs: 30000 });
+          await execFn('git', ['clean', '-fd'], { cwd: targetDir, timeoutMs: 30000 });
+          await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
+          await execFn('git', ['branch', '-D', branch], { cwd: targetDir, timeoutMs: 30000 });
+          appendEntry(runDir, { event: 'fix-attempted', issueKey: issue.key, detail: 'Failed: ' + res.finalText });
+        }
       }
+      await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
       return { attempted, refused: prev.refused, parked: prev.parked } as any;
     },
   });
@@ -97,18 +155,31 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
     inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
     annotations: { readOnly: true, destructive: false, idempotent: true, risk: 'low', approval: { mode: 'never' } },
     async execute(input) {
-      const prev = (input.content ?? input) as { attempted: { key: string; ok: boolean }[]; refused: number; parked: number };
+      const prev = (input.content ?? input) as unknown as { attempted: { issue: SonarIssue; branch: string; family: string }[]; refused: number; parked: number };
       let verified = 0;
       let failed = 0;
 
       for (const att of prev.attempted) {
-        if (att.ok) {
+        await execFn('git', ['checkout', att.branch], { cwd: targetDir, timeoutMs: 30000 });
+        const proof = await verifyFix({ cwd: targetDir, testCommand: ['npm', 'test'], baseRef: 'main', execFn });
+
+        if (proof.ok) {
           verified++;
-          appendEntry(runDir, { event: 'fix-verified', issueKey: att.key, detail: 'Fix verified' });
+          appendEntry(runDir, { event: 'fix-verified', issueKey: att.issue.key, detail: 'Fix verified' });
+          
+          await execFn('git', ['push', '-u', 'origin', att.branch], { cwd: targetDir, timeoutMs: 30000 });
+          await createDraftPr(targetDir, att.branch, `Fix sonar issue: ${att.issue.key}`, `Sonar key: ${att.issue.key}\nRule: ${att.issue.rule}\nMessage: ${att.issue.message}\nProof: ${JSON.stringify(proof)}`, execFn);
+          appendEntry(runDir, { event: 'pr-opened', issueKey: att.issue.key, detail: 'PR opened' });
         } else {
           failed++;
+          appendEntry(runDir, { event: 'fix-attempted', issueKey: att.issue.key, detail: 'Verification failed: ' + proof.reasons.join(', ') });
+          await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
+          try {
+            await execFn('git', ['branch', '-D', att.branch], { cwd: targetDir, timeoutMs: 30000 });
+          } catch {}
         }
       }
+      await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
       return { verified, failed, refused: prev.refused, parked: prev.parked };
     },
   });
@@ -123,6 +194,7 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
       const entries = readLedger(runDir);
       const summary = summarize(entries);
       appendEntry(runDir, { event: 'run-finished', detail: JSON.stringify(summary) });
+      writeMorningReport(runDir);
       return { ...prev, totalCostUsd: summary.totalCostUsd };
     },
   });

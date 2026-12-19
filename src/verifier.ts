@@ -16,18 +16,20 @@ export interface Proof {
 export async function verifyFix(options: {
   cwd: string;
   testCommand?: string[];
+  baseRef?: string;
   execFn?: ExecFn;
 }): Promise<Proof> {
   const {
     cwd,
     testCommand = ['npm', 'test'],
+    baseRef,
     execFn = async (cmd, args, opts) => execFileAsync(cmd, args, { cwd: opts.cwd, timeout: opts.timeoutMs })
   } = options;
 
   const reasons: string[] = [];
   let testsPassed = false;
 
-  const stats = await diffStats(cwd, execFn);
+  const stats = await diffStats(cwd, baseRef, execFn);
   const caps = withinCaps(stats);
 
   if (!caps.ok) {

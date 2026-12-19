@@ -15,8 +15,9 @@ export async function checkoutBranch(cwd: string, branch: string, execFn: ExecFn
   await execFn('git', ['checkout', '-B', branch], { cwd, timeoutMs: 30000 });
 }
 
-export async function diffStats(cwd: string, execFn: ExecFn = async (cmd, args, opts) => execFileAsync(cmd, args, { cwd: opts.cwd, timeout: opts.timeoutMs })): Promise<{ files: string[]; insertions: number; deletions: number; totalLines: number }> {
-  const { stdout } = await execFn('git', ['--no-pager', 'diff', '--numstat', 'HEAD'], { cwd, timeoutMs: 30000 });
+export async function diffStats(cwd: string, baseRef: string = 'HEAD', execFn: ExecFn = async (cmd, args, opts) => execFileAsync(cmd, args, { cwd: opts.cwd, timeout: opts.timeoutMs })): Promise<{ files: string[]; insertions: number; deletions: number; totalLines: number }> {
+  const diffRange = baseRef === 'HEAD' ? 'HEAD' : `${baseRef}...HEAD`;
+  const { stdout } = await execFn('git', ['--no-pager', 'diff', '--numstat', diffRange], { cwd, timeoutMs: 30000 });
   const lines = stdout.trim().split('\n');
   let insertions = 0;
   let deletions = 0;

@@ -14,7 +14,7 @@ test('diffStats parses numstat', async () => {
     stdout: '10\t5\tsrc/a.ts\n-\t-\tsrc/b.ts\n',
     stderr: ''
   });
-  const stats = await diffStats('/tmp', fakeExec);
+  const stats = await diffStats('/tmp', 'HEAD', fakeExec);
   assert.deepStrictEqual(stats.files, ['src/a.ts', 'src/b.ts']);
   assert.strictEqual(stats.totalLines, 15);
 });
