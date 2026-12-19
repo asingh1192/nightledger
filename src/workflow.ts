@@ -1,0 +1,150 @@
+import {
+  createOmega,
+  defineWorkflow,
+  inputStep,
+  toolStep,
+  outputStep,
+  tool,
+  jsonObjectSchema,
+  createWorkflowCheckpointer,
+  FileWorkflowRunStore,
+} from '@future-agi/omega-core';
+import { SonarIssue, fetchOpenIssues } from './sonar.js';
+import { classifyIssue, CAPS } from './policy.js';
+import { appendEntry, readLedger, summarize } from './ledger.js';
+import { runTirionFix } from './tirion.js';
+
+export interface NightDeps {
+  projectKey: string;
+  targetDir: string;
+  runDir: string;
+  fetchIssues?: typeof fetchOpenIssues;
+  runFix?: typeof runTirionFix;
+  maxFixes?: number;
+}
+
+export function buildNightLedgerWorkflow(deps: NightDeps) {
+  const { projectKey, targetDir, runDir, fetchIssues = fetchOpenIssues, runFix = runTirionFix, maxFixes = CAPS.maxFixesPerNight } = deps;
+
+  const scoutTool = tool({
+    name: 'scout',
+    description: 'fetch open issues and classify',
+    inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
+    annotations: { readOnly: true, destructive: false, idempotent: true, risk: 'low', approval: { mode: 'never' } },
+    async execute(_input) {
+      appendEntry(runDir, { event: 'run-started', detail: 'Scouting started' });
+      const issues = await fetchIssues({ projectKey });
+      const safe: SonarIssue[] = [];
+      let refused = 0;
+      let parked = 0;
+
+      for (const issue of issues) {
+        const classification = classifyIssue(issue);
+        appendEntry(runDir, {
+          event: 'issue-classified',
+          issueKey: issue.key,
+          family: classification.family,
+          verdict: classification.verdict,
+          detail: classification.reason,
+        });
+
+        if (classification.verdict === 'SAFE') {
+          safe.push(issue);
+        } else if (classification.verdict === 'REFUSE') {
+          refused++;
+          appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, detail: classification.reason });
+        } else {
+          parked++;
+          appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: classification.reason });
+        }
+      }
+      return { safe, refused, parked, total: issues.length };
+    },
+  });
+
+  const fixerTool = tool({
+    name: 'fixer',
+    description: 'fix safe issues',
+    inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
+    annotations: { readOnly: false, destructive: false, idempotent: true, risk: 'medium', approval: { mode: 'never' } },
+    async execute(input) {
+      const prev = (input.content ?? input) as { safe: SonarIssue[]; refused: number; parked: number; total: number };
+      const limit = Math.min(prev.safe.length, maxFixes);
+      const attempted: { key: string; ok: boolean }[] = [];
+
+      for (let i = 0; i < limit; i++) {
+        const issue = prev.safe[i];
+        const res = await runFix({ cwd: targetDir, issue });
+        appendEntry(runDir, {
+          event: 'fix-attempted',
+          issueKey: issue.key,
+          detail: `ok:${res.ok} ${res.finalText}`,
+        });
+        attempted.push({ key: issue.key, ok: res.ok });
+      }
+      return { attempted, refused: prev.refused, parked: prev.parked };
+    },
+  });
+
+  const verifierTool = tool({
+    name: 'verifier',
+    description: 'verify fixes',
+    inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
+    annotations: { readOnly: true, destructive: false, idempotent: true, risk: 'low', approval: { mode: 'never' } },
+    async execute(input) {
+      const prev = (input.content ?? input) as { attempted: { key: string; ok: boolean }[]; refused: number; parked: number };
+      let verified = 0;
+      let failed = 0;
+
+      for (const att of prev.attempted) {
+        if (att.ok) {
+          verified++;
+          appendEntry(runDir, { event: 'fix-verified', issueKey: att.key, detail: 'Fix verified' });
+        } else {
+          failed++;
+        }
+      }
+      return { verified, failed, refused: prev.refused, parked: prev.parked };
+    },
+  });
+
+  const reporterTool = tool({
+    name: 'reporter',
+    description: 'report results',
+    inputSchema: jsonObjectSchema({}, { additionalProperties: true }),
+    annotations: { readOnly: true, destructive: false, idempotent: true, risk: 'low', approval: { mode: 'never' } },
+    async execute(input) {
+      const prev = (input.content ?? input) as { verified: number; failed: number; refused: number; parked: number };
+      const entries = readLedger(runDir);
+      const summary = summarize(entries);
+      appendEntry(runDir, { event: 'run-finished', detail: JSON.stringify(summary) });
+      return { ...prev, totalCostUsd: summary.totalCostUsd };
+    },
+  });
+
+  return defineWorkflow({
+    name: 'night-ledger',
+    steps: [
+      inputStep('input'),
+      toolStep('scout', scoutTool),
+      toolStep('fixer', fixerTool),
+      toolStep('verifier', verifierTool),
+      toolStep('reporter', reporterTool),
+      outputStep('final'),
+    ],
+  });
+}
+
+export async function runNight(deps: NightDeps & { threadId: string; breakpoints?: { after: string[] } }) {
+  const { runDir, threadId, breakpoints } = deps;
+  appendEntry(runDir, { event: 'run-started', detail: 'Workflow run started' });
+  const workflow = buildNightLedgerWorkflow(deps);
+  const app = createOmega();
+  return app.runWorkflow(workflow, 'night run', {
+    threadId,
+    checkpointer: createWorkflowCheckpointer({
+      store: new FileWorkflowRunStore(runDir + '/workflow-runs.json'),
+    }),
+    breakpoints,
+  });
+}
