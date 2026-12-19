@@ -73,3 +73,30 @@ test('findNested finds values at different depths', () => {
   assert.strictEqual(findNested(usage, ['cost_usd']), 0.01);
   assert.strictEqual(findNested(usage, ['nonexistent']), undefined);
 });
+
+test('runTirionFix parses usage from Tirion result-json', async () => {
+  const fakeExec: ExecFn = async () => {
+    return {
+      stdout: JSON.stringify({
+        status: 'success',
+        usage: {
+          turn: {
+            input_tokens: 100,
+            output_tokens: 200,
+            estimated_usd_micros: 19418
+          }
+        }
+      }),
+      stderr: ''
+    };
+  };
+
+  const issue: SonarIssue = {
+    key: 'i1', rule: 'r1', severity: 'M', component: 'c', message: 'm', type: 't'
+  };
+
+  const result = await runTirionFix({ cwd: '/tmp', issue, execFn: fakeExec });
+  assert.strictEqual(result.tokensIn, 100);
+  assert.strictEqual(result.tokensOut, 200);
+  assert.strictEqual(result.costUsd, 0.019418);
+});

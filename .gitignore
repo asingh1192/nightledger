@@ -7,3 +7,4 @@ dist/
 .env
 .omega/
 runs/dry-run/
+runs/

@@ -56,9 +56,9 @@ export async function runTirionFix(options: { cwd: string; issue: SonarIssue; ti
       return {
         ok: result.status === 'success' || result.status === 'completed',
         finalText: result.final_text || result.finalText || '',
-        costUsd: findNested(result, costKeys) || 0,
-        tokensIn: findNested(result, inKeys) || 0,
-        tokensOut: findNested(result, outKeys) || 0,
+        costUsd: result.usage?.turn?.estimated_usd_micros ? result.usage.turn.estimated_usd_micros / 1000000 : (findNested(result, costKeys) || 0),
+        tokensIn: (result.usage?.turn?.input_tokens ?? 0) || (findNested(result, inKeys) || 0),
+        tokensOut: (result.usage?.turn?.output_tokens ?? 0) || (findNested(result, outKeys) || 0),
         raw: stdout
       };
     } catch {
