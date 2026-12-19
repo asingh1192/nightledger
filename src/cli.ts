@@ -1,4 +1,7 @@
 import { fetchOpenIssues, SonarClientOptions, filePathOf } from './sonar.js';
+import { branchNameForIssue, createDraftPr, checkoutBranch, commitAndPush } from './git.js';
+import { runTirionFix } from './tirion.js';
+import { verifyFix } from './verifier.js';
 import { classifyIssue } from './policy.js';
 import { appendEntry, summarize, readLedger } from './ledger.js';
 import { writeMorningReport } from './report.js';
