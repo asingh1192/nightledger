@@ -17,6 +17,12 @@ describe('policy.ts', () => {
     assert.strictEqual(classifyIssue({ message: 'Prefer Number.isNaN over isNaN' }).family, 'global-isnan-coercion');
   });
 
+  it('classifies real-world Sonar messages correctly', () => {
+    assert.strictEqual(classifyIssue({ message: 'Prefer `Number.NaN` over `NaN`' }).family, 'number-nan');
+    assert.strictEqual(classifyIssue({ message: 'Prefer `Number.isNaN` over `isNaN`' }).family, 'global-isnan-coercion');
+    assert.strictEqual(classifyIssue({ message: "Use 'Number.isNaN()' to check for NaN value" }).family, 'nan-check');
+  });
+
   it('classifies SAFE families correctly', () => {
     assert.strictEqual(classifyIssue({ message: 'Unreachable code' }).family, 'unreachable-code');
     assert.strictEqual(classifyIssue({ message: 'is assigned to itself' }).family, 'self-assignment');

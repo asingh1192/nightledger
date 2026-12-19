@@ -32,7 +32,7 @@ export function classifyIssue(issue: SonarIssueLike): Classification {
     };
   }
 
-  const message = issue.message.toLowerCase();
+  const message = issue.message.toLowerCase().replace(/['"`]/g, '');
 
   // REFUSE rules
   if (

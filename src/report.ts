@@ -19,7 +19,7 @@ export function renderMorningReport(entries: LedgerEntry[], opts?: { projectKey?
 
   const lines = [
     '# NightLedger morning report',
-    `${summary.counts.verified || 0} verified, ${summary.counts.refused || 0} refused, ${summary.counts.parked || 0} parked, ${summary.counts.failed || 0} failed. Total cost: ${summary.totalCostUsd.toFixed(4)} USD. ${summary.startedAt ? `Started: ${summary.startedAt}, ` : ''}${summary.finishedAt ? `Finished: ${summary.finishedAt}` : ''}`,
+    `${verified.length} verified, ${refused.length} refused, ${parked.length} parked, ${failed.length} failed. Total cost: ${summary.totalCostUsd.toFixed(4)} USD. ${summary.startedAt ? `Started: ${summary.startedAt}, ` : ''}${summary.finishedAt ? `Finished: ${summary.finishedAt}` : ''}`,
     '',
     '## Done (workflow-verified)',
     ...verified.map(e => `- ${e.issueKey}: ${escape(e.detail)}`),
