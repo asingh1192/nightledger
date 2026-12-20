@@ -6,6 +6,7 @@ import { classifyIssue } from './policy.js';
 import { appendEntry } from './ledger.js';
 import { writeMorningReport } from './report.js';
 import { runNight } from './workflow.js';
+import { CAPS } from './policy.js';
 import path from 'node:path';
 
 async function scout() {
@@ -81,8 +82,34 @@ async function night() {
   const targetDir = path.resolve(process.env.TARGET_DIR || '../debt-orchard');
   const runDir = process.env.RUN_DIR || 'runs/e2e';
   const maxFixes = Number.parseInt(process.env.MAX_FIXES || '1', 10);
-
-  await runNight({ projectKey, targetDir, runDir, maxFixes, threadId: runDir });
+  const watchMinutes = Number.parseInt(process.env.WATCH_MINUTES || '0', 10);
+  const cycleMinutes = Number.parseInt(process.env.CYCLE_MINUTES || '30', 10);
+  const start = Date.now();
+  const deadline = start + watchMinutes * 60000;
+  let cycle = 0;
+  let fixesAttempted = 0;
+  while (true) {
+    cycle++;
+    const cycleStart = Date.now();
+    console.log(`[${new Date().toISOString()}] Cycle ${cycle} started`);
+    appendEntry(runDir, { event: 'heartbeat', detail: `Cycle ${cycle} started` });
+    try {
+      const perCycle = watchMinutes > 0 ? 1 : maxFixes;
+      await runNight({ projectKey, targetDir, runDir, maxFixes: perCycle, threadId: `${runDir}-cycle-${cycle}` });
+      fixesAttempted += perCycle;
+    } catch (e) {
+      console.error(`[${new Date().toISOString()}] Cycle ${cycle} error:`, e);
+      appendEntry(runDir, { event: 'heartbeat', detail: `Cycle ${cycle} error: ${e}` });
+    }
+    if (watchMinutes === 0 || Date.now() >= deadline || fixesAttempted >= CAPS.maxFixesPerNight) break;
+    const wakeAt = Math.min(cycleStart + cycleMinutes * 60000, deadline);
+    while (Date.now() < wakeAt) {
+      await new Promise((r) => setTimeout(r, Math.min(5 * 60000, wakeAt - Date.now())));
+      appendEntry(runDir, { event: 'heartbeat', detail: `Cycle ${cycle} sleeping` });
+      console.log(`[${new Date().toISOString()}] Heartbeat: cycle ${cycle} sleeping`);
+    }
+    if (Date.now() >= deadline) break;
+  }
   console.log(`Night run finished. Report: ${runDir}/MORNING_REPORT.md`);
 }
 
