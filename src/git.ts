@@ -28,8 +28,8 @@ export async function diffStats(cwd: string, baseRef: string = 'HEAD', execFn: E
     const parts = line.split('\t');
     if (parts.length < 3) continue;
 
-    const ins = parts[0] === '-' ? 0 : parseInt(parts[0], 10);
-    const del = parts[1] === '-' ? 0 : parseInt(parts[1], 10);
+    const ins = parts[0] === '-' ? 0 : Number.parseInt(parts[0], 10);
+    const del = parts[1] === '-' ? 0 : Number.parseInt(parts[1], 10);
     const file = parts[2];
 
     insertions += ins;

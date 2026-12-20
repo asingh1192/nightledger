@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import type { LedgerEntry } from './ledger.js';
 import { readLedger, summarize } from './ledger.js';
 import { appendFile, writeFile } from 'node:fs/promises';
@@ -48,6 +49,6 @@ export function writeMorningReport(runDir: string, opts?: { projectKey?: string 
   const entries = readLedger(runDir);
   const report = renderMorningReport(entries, opts);
   const outputPath = join(runDir, 'MORNING_REPORT.md');
-  import('node:fs/promises').then(fs => fs.writeFile(outputPath, report));
+  writeFileSync(outputPath, report);
   return outputPath;
 }

@@ -80,7 +80,7 @@ async function night() {
   const projectKey = process.env.SONAR_PROJECT_KEY || 'asingh1192_debt-orchard';
   const targetDir = path.resolve(process.env.TARGET_DIR || '../debt-orchard');
   const runDir = process.env.RUN_DIR || 'runs/e2e';
-  const maxFixes = parseInt(process.env.MAX_FIXES || '1', 10);
+  const maxFixes = Number.parseInt(process.env.MAX_FIXES || '1', 10);
 
   await runNight({ projectKey, targetDir, runDir, maxFixes, threadId: runDir });
   console.log(`Night run finished. Report: ${runDir}/MORNING_REPORT.md`);
