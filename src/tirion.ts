@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 const execFileAsync = promisify(execFile);
 
 export function buildFixPrompt(issue: SonarIssue): string {
-  return `fix exactly this one SonarQube issue in file ${filePathOf(issue)} at line ${issue.line ?? 'unknown'}: ${issue.message} (rule ${issue.rule}); make the smallest possible change; do not change behaviour; do not edit, delete, or weaken any test; do not touch any other file; if the fix is not clearly behaviour-preserving, make no change and say why.`;
+  return `fix exactly this one SonarQube issue in file ${filePathOf(issue)} at line ${issue.line ?? 'unknown'}: ${issue.message} (rule ${issue.rule}); make the smallest possible change; do not change behaviour; do not edit, delete, or weaken any test; do not touch any other file; if the fix is not clearly behaviour-preserving, make no change and say why; do not commit, do not create branches, do not push.`;
 }
 
 export type ExecFn = (cmd: string, args: string[], opts: { cwd: string; timeoutMs: number }) => Promise<{ stdout: string; stderr: string }>;
@@ -54,7 +54,7 @@ export async function runTirionFix(options: { cwd: string; issue: SonarIssue; ti
       const outKeys = ['tokensOut', 'output_tokens', 'completion_tokens'];
       
       return {
-        ok: result.status === 'success' || result.status === 'completed' || result.status === 'done',
+        ok: ['success','completed','done'].includes(result.outcome?.status ?? result.status),
         finalText: result.final_text || result.finalText || '',
         costUsd: result.usage?.turn?.estimated_usd_micros ? result.usage.turn.estimated_usd_micros / 1000000 : (findNested(result, costKeys) || 0),
         tokensIn: (result.usage?.turn?.input_tokens ?? 0) || (findNested(result, inKeys) || 0),

@@ -96,9 +96,10 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
       const prev = (input.content ?? (input as unknown)) as { safe: SonarIssue[]; refused: number; parked: number; total: number };
       const limit = prev.safe.length;
       const attempted: { issue: SonarIssue; branch: string; family: string }[] = [];
+      let calls = 0;
 
-      for (let i = 0; i < limit && attempted.length < maxFixes; i++) {
-        if (attempted.length > 0) await sleepFn(paceMs);
+      for (let i = 0; i < limit && calls < maxFixes; i++) {
+        if (calls > 0) await sleepFn(paceMs);
         const issue = prev.safe[i];
         const branch = branchNameForIssue(issue.key);
         
@@ -111,6 +112,7 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
         await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
         await execFn('git', ['checkout', '-B', branch], { cwd: targetDir, timeoutMs: 30000 });
         
+        calls++;
         const res = await runFix({ cwd: targetDir, issue, execFn });
         
         appendEntry(runDir, {
@@ -124,15 +126,19 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
         });
 
         if (res.ok) {
-          const stats = await diffStats(targetDir, 'HEAD', execFn);
+          let stats = await diffStats(targetDir, 'HEAD', execFn);
+          const committedByTirion = stats.files.length === 0;
+          if (committedByTirion) stats = await diffStats(targetDir, 'main', execFn);
           if (stats.files.length === 0) {
             appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: 'no-change' });
             await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
             await execFn('git', ['branch', '-D', branch], { cwd: targetDir, timeoutMs: 30000 });
             continue;
           }
-          await execFn('git', ['add', '-A'], { cwd: targetDir, timeoutMs: 30000 });
-          await execFn('git', ['commit', '-m', `fix(sonar): ${classifyIssue(issue).family}`], { cwd: targetDir, timeoutMs: 30000 });
+          if (!committedByTirion) {
+            await execFn('git', ['add', '-A'], { cwd: targetDir, timeoutMs: 30000 });
+            await execFn('git', ['commit', '-m', `fix(sonar): ${classifyIssue(issue).family}`], { cwd: targetDir, timeoutMs: 30000 });
+          }
           await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
           attempted.push({ issue, branch, family: classifyIssue(issue).family });
         } else {
@@ -141,8 +147,7 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
           await execFn('git', ['clean', '-fd'], { cwd: targetDir, timeoutMs: 30000 });
           await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
           await execFn('git', ['branch', '-D', branch], { cwd: targetDir, timeoutMs: 30000 });
-          appendEntry(runDir, { event: 'fix-attempted', issueKey: issue.key, detail: 'Failed: ' + res.finalText });
-        }
+                  }
       }
       await execFn('git', ['checkout', 'main'], { cwd: targetDir, timeoutMs: 30000 });
       return { attempted, refused: prev.refused, parked: prev.parked } as any;
