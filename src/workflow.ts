@@ -94,11 +94,11 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
     annotations: { readOnly: false, destructive: false, idempotent: true, risk: 'medium', approval: { mode: 'never' } },
     async execute(input) {
       const prev = (input.content ?? (input as unknown)) as { safe: SonarIssue[]; refused: number; parked: number; total: number };
-      const limit = Math.min(prev.safe.length, maxFixes);
+      const limit = prev.safe.length;
       const attempted: { issue: SonarIssue; branch: string; family: string }[] = [];
 
-      for (let i = 0; i < limit; i++) {
-        if (i > 0) await sleepFn(paceMs);
+      for (let i = 0; i < limit && attempted.length < maxFixes; i++) {
+        if (attempted.length > 0) await sleepFn(paceMs);
         const issue = prev.safe[i];
         const branch = branchNameForIssue(issue.key);
         
