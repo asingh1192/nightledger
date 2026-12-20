@@ -3,16 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "tsx quickstart.ts",
+    "start": "tsx src/cli.ts scout",
     "test": "npx tsx --test test/policy.test.ts test/ledger.test.ts test/sonar.test.ts test/tirion.test.ts test/workflow.test.ts test/report.test.ts test/git.test.ts test/verifier.test.ts",
     "typecheck": "tsc --noEmit",
     "scout": "tsx src/cli.ts scout",
     "night": "tsx src/cli.ts night",
     "validate": "omega validate --spec omega.agent.json --json",
     "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
-    "framework": "omega framework check .omega/framework/*/omega.framework.json --json",
-    "check:scaffold": "tsx scripts/check-scaffold.ts",
-    "prepack": "npm run check:scaffold"
+    "framework": "omega framework check .omega/framework/*/omega.framework.json --json"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0"

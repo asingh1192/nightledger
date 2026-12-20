@@ -9,16 +9,8 @@
     "file",
     "event"
   ],
-  "tools": [
-    "terminal_exec",
-    "terminal_read",
-    "terminal_write",
-    "terminal_list"
-  ],
-  "skills": [
-    "repo-inspection",
-    "test-driven-debugging"
-  ],
+  "tools": [],
+  "skills": [],
   "memory": {
     "enabled": true,
     "scopes": [
