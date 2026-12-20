@@ -101,7 +101,15 @@ async function night() {
       console.error(`[${new Date().toISOString()}] Cycle ${cycle} error:`, e);
       appendEntry(runDir, { event: 'heartbeat', detail: `Cycle ${cycle} error: ${e}` });
     }
-    if (watchMinutes === 0 || Date.now() >= deadline || fixesAttempted >= CAPS.maxFixesPerNight) break;
+    if (watchMinutes === 0 || Date.now() >= deadline) break;
+    if (fixesAttempted >= CAPS.maxFixesPerNight) {
+      while (Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, Math.min(5 * 60000, deadline - Date.now())));
+        appendEntry(runDir, { event: 'heartbeat', detail: 'Fix cap reached, watching until deadline' });
+        console.log(`[${new Date().toISOString()}] Heartbeat: fix cap reached, watching`);
+      }
+      break;
+    }
     const wakeAt = Math.min(cycleStart + cycleMinutes * 60000, deadline);
     while (Date.now() < wakeAt) {
       await new Promise((r) => setTimeout(r, Math.min(5 * 60000, wakeAt - Date.now())));

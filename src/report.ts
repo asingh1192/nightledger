@@ -10,11 +10,12 @@ export function renderMorningReport(entries: LedgerEntry[], opts?: { projectKey?
   
   const escape = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
   
-  const verified = sorted.filter(e => e.event === 'fix-verified');
-  const opened = sorted.filter(e => e.event === 'pr-opened');
-  const refused = sorted.filter(e => e.event === 'fix-refused');
-  const parked = sorted.filter(e => e.event === 'issue-parked');
-  const attempted = sorted.filter(e => e.event === 'fix-attempted');
+  const dedupe = (list: LedgerEntry[]) => [...new Map(list.map(e => [e.issueKey ?? e.detail, e])).values()];
+  const verified = dedupe(sorted.filter(e => e.event === 'fix-verified'));
+  const opened = dedupe(sorted.filter(e => e.event === 'pr-opened'));
+  const refused = dedupe(sorted.filter(e => e.event === 'fix-refused'));
+  const parked = dedupe(sorted.filter(e => e.event === 'issue-parked'));
+  const attempted = dedupe(sorted.filter(e => e.event === 'fix-attempted'));
   
   const failed = attempted.filter(a => !verified.some(v => v.issueKey === a.issueKey));
 
