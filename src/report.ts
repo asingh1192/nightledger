@@ -14,18 +14,19 @@ export function renderMorningReport(entries: LedgerEntry[], opts?: { projectKey?
   const verified = dedupe(sorted.filter(e => e.event === 'fix-verified'));
   const opened = dedupe(sorted.filter(e => e.event === 'pr-opened'));
   const refused = dedupe(sorted.filter(e => e.event === 'fix-refused'));
-  const parked = dedupe(sorted.filter(e => e.event === 'issue-parked'));
+  const parkedAll = dedupe(sorted.filter(e => e.event === 'issue-parked'));
+  const parked = parkedAll.filter(e => !e.detail.startsWith('Already has PR'));
+  const prByKey = new Map(opened.map(e => [e.issueKey, e.detail]));
   const attempted = dedupe(sorted.filter(e => e.event === 'fix-attempted'));
   
   const failed = attempted.filter(a => !verified.some(v => v.issueKey === a.issueKey));
 
   const lines = [
     '# NightLedger morning report',
-    `${verified.length} verified, ${refused.length} refused, ${parked.length} parked, ${failed.length} failed. Total cost: ${summary.totalCostUsd.toFixed(4)} USD. ${summary.startedAt ? `Started: ${summary.startedAt}, ` : ''}${summary.finishedAt ? `Finished: ${summary.finishedAt}` : ''}`,
+    `${verified.length} verified, ${refused.length} refused, ${parkedAll.length} parked, ${failed.length} failed. Total cost: ${summary.totalCostUsd.toFixed(4)} USD. ${summary.startedAt ? `Started: ${summary.startedAt}, ` : ''}${summary.finishedAt ? `Finished: ${summary.finishedAt}` : ''}`,
     '',
     '## Done (workflow-verified)',
-    ...verified.map(e => `- ${e.issueKey}: ${escape(e.detail)}`),
-    ...opened.map(e => `- PR opened${e.branch ? ` in ${e.branch}` : ''}`),
+    ...verified.map(e => `- ${escape(e.detail)}${prByKey.get(e.issueKey) ? ` — ${prByKey.get(e.issueKey)}` : ''}`),
     ...(verified.length === 0 && opened.length === 0 ? ['None'] : []),
     '',
     '## Refused on purpose',

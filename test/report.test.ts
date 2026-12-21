@@ -17,7 +17,7 @@ test('renderMorningReport renders sections correctly', () => {
     { ts: '2023-01-01T00:00:03Z', event: 'fix-attempted', issueKey: 'ISSUE-4', detail: 'Tried', costUsd: 0.0001 },
   ];
   const report = renderMorningReport(entries);
-  assert.ok(report.includes('ISSUE-1: Fixed it'));
+  assert.ok(report.includes('Fixed it'));
   assert.ok(report.includes('ISSUE-2: No'));
   assert.ok(report.includes('ISSUE-3: Wait'));
   assert.ok(report.includes('ISSUE-4: Tried'));

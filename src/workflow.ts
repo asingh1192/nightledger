@@ -65,17 +65,17 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
           issueKey: issue.key,
           family: classification.family,
           verdict: classification.verdict,
-          detail: classification.reason,
+          detail: `${issue.component?.split(':').pop()} — ${classification.reason}`,
         });
 
         if (classification.verdict === 'SAFE') {
           safe.push(issue);
         } else if (classification.verdict === 'REFUSE') {
           refused++;
-          appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, detail: classification.reason });
+          appendEntry(runDir, { event: 'fix-refused', issueKey: issue.key, detail: `${issue.component?.split(':').pop()} — ${classification.reason}` });
         } else {
           parked++;
-          appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: classification.reason });
+          appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: `${issue.component?.split(':').pop()} — ${classification.reason}` });
         }
       }
       return {
@@ -175,11 +175,11 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
 
         if (proof.ok) {
           verified++;
-          appendEntry(runDir, { event: 'fix-verified', issueKey: att.issue.key, detail: 'Fix verified' });
+          appendEntry(runDir, { event: 'fix-verified', issueKey: att.issue.key, family: att.family, detail: `${att.issue.component?.split(':').pop()} (${att.family}) verified: tests pass, caps ok, flagged file changed` });
           
           await execFn('git', ['push', '-u', 'origin', att.branch], { cwd: targetDir, timeoutMs: 30000 });
-          await createDraftPr(targetDir, att.branch, `Fix sonar issue: ${att.issue.key}`, `Sonar key: ${att.issue.key}\nRule: ${att.issue.rule}\nMessage: ${att.issue.message}\nProof: ${JSON.stringify(proof)}`, execFn);
-          appendEntry(runDir, { event: 'pr-opened', issueKey: att.issue.key, detail: 'PR opened' });
+          const prUrl = await createDraftPr(targetDir, att.branch, `Fix sonar issue: ${att.issue.key}`, `Sonar key: ${att.issue.key}\nRule: ${att.issue.rule}\nMessage: ${att.issue.message}\nProof: ${JSON.stringify(proof)}`, execFn);
+          appendEntry(runDir, { event: 'pr-opened', issueKey: att.issue.key, detail: prUrl });
         } else {
           failed++;
           appendEntry(runDir, { event: 'fix-attempted', issueKey: att.issue.key, detail: 'Verification failed: ' + proof.reasons.join(', ') });
