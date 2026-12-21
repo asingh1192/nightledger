@@ -1,0 +1,496 @@
+{"event":"heartbeat","detail":"Cycle 1 started","ts":"2026-12-21T08:47:31.755Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T08:47:31.755Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T08:47:31.857Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.391Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.391Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.391Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.391Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T08:47:32.392Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T08:47:32.393Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","costUsd":0.007466,"tokensIn":43345,"tokensOut":192,"detail":"ok:true Fixed the SonarQube issue (javascript:S2688) in `src/inventory/reorder.mjs` by changing `qty === NaN` to `isNaN(qty)`. Verified that existing tests pass.","ts":"2026-12-21T08:48:09.454Z"}
+{"event":"fix-verified","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Fix verified","ts":"2026-12-21T08:48:09.981Z"}
+{"event":"heartbeat","detail":"Cycle 1 sleeping","ts":"2026-12-21T08:53:12.087Z"}
+{"event":"heartbeat","detail":"Cycle 1 sleeping","ts":"2026-12-21T08:58:12.142Z"}
+{"event":"heartbeat","detail":"Cycle 1 sleeping","ts":"2026-12-21T09:03:12.248Z"}
+{"event":"heartbeat","detail":"Cycle 1 sleeping","ts":"2026-12-21T09:08:12.351Z"}
+{"event":"heartbeat","detail":"Cycle 1 sleeping","ts":"2026-12-21T09:13:12.454Z"}
+{"event":"heartbeat","detail":"Cycle 1 sleeping","ts":"2026-12-21T09:17:31.854Z"}
+{"event":"heartbeat","detail":"Cycle 2 started","ts":"2026-12-21T09:17:31.858Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T09:17:31.864Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T09:17:32.054Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.885Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.885Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T09:17:32.886Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:17:32.887Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T09:17:35.594Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T09:17:37.170Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T09:17:38.605Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","costUsd":0.006587,"tokensIn":32387,"tokensOut":214,"detail":"ok:true Fixed the SonarQube issue (javascript:S1763: Unreachable code) in `src/notifications/delivery.mjs` by removing the `console.log('never');` statement that followed the `return` statement in the `deliveryWindow` function. Verified the fix by running the existing test suite, which passed.","ts":"2026-12-21T09:18:56.258Z"}
+{"event":"fix-verified","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Fix verified","ts":"2026-12-21T09:18:56.822Z"}
+{"event":"pr-opened","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"PR opened","ts":"2026-12-21T09:19:05.138Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.014053,\"counts\":{\"heartbeat\":8,\"run-started\":4,\"issue-classified\":46,\"issue-parked\":11,\"fix-refused\":14,\"fix-attempted\":2,\"fix-verified\":2,\"pr-opened\":1}}","ts":"2026-12-21T09:19:05.180Z"}
+{"event":"heartbeat","detail":"Cycle 2 sleeping","ts":"2026-12-21T09:24:05.366Z"}
+{"event":"heartbeat","detail":"Cycle 2 sleeping","ts":"2026-12-21T09:29:05.474Z"}
+{"event":"heartbeat","detail":"Cycle 2 sleeping","ts":"2026-12-21T09:34:05.579Z"}
+{"event":"heartbeat","detail":"Cycle 2 sleeping","ts":"2026-12-21T09:39:05.683Z"}
+{"event":"heartbeat","detail":"Cycle 2 sleeping","ts":"2026-12-21T09:44:05.785Z"}
+{"event":"heartbeat","detail":"Cycle 2 sleeping","ts":"2026-12-21T09:47:31.944Z"}
+{"event":"heartbeat","detail":"Cycle 3 started","ts":"2026-12-21T09:47:31.946Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T09:47:31.948Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T09:47:32.233Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.371Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.371Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.371Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.371Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T09:47:34.372Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T09:47:34.372Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T09:47:34.372Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T09:47:34.372Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:47:34.373Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:47:34.374Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T09:47:34.374Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T09:47:34.374Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:47:34.374Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:47:34.375Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:47:34.375Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:47:34.375Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T09:47:34.375Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T09:47:34.375Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T09:47:34.376Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T09:47:34.376Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:47:34.376Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T09:47:34.376Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:47:34.376Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T09:47:34.376Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.377Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.377Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.377Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T09:47:34.377Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T09:47:37.842Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T09:47:39.984Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T09:47:41.619Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T09:47:43.318Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","costUsd":0.008379,"tokensIn":54122,"tokensOut":220,"detail":"ok:true Fixed the SonarQube issue (javascript:S1656) in `src/notifications/retry.mjs` where `delay` was assigned to itself. Verified with `npm test`.","ts":"2026-12-21T09:48:06.869Z"}
+{"event":"fix-verified","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Fix verified","ts":"2026-12-21T09:48:07.488Z"}
+{"event":"pr-opened","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"PR opened","ts":"2026-12-21T09:48:15.553Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.022432,\"counts\":{\"heartbeat\":15,\"run-started\":6,\"issue-classified\":69,\"issue-parked\":19,\"fix-refused\":21,\"fix-attempted\":3,\"fix-verified\":3,\"pr-opened\":2,\"run-finished\":1}}","ts":"2026-12-21T09:48:15.591Z"}
+{"event":"heartbeat","detail":"Cycle 3 sleeping","ts":"2026-12-21T09:53:15.782Z"}
+{"event":"heartbeat","detail":"Cycle 3 sleeping","ts":"2026-12-21T09:58:15.886Z"}
+{"event":"heartbeat","detail":"Cycle 3 sleeping","ts":"2026-12-21T10:03:15.988Z"}
+{"event":"heartbeat","detail":"Cycle 3 sleeping","ts":"2026-12-21T10:08:16.091Z"}
+{"event":"heartbeat","detail":"Cycle 3 sleeping","ts":"2026-12-21T10:13:16.192Z"}
+{"event":"heartbeat","detail":"Cycle 3 sleeping","ts":"2026-12-21T10:17:32.047Z"}
+{"event":"heartbeat","detail":"Cycle 4 started","ts":"2026-12-21T10:17:32.049Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T10:17:32.051Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T10:17:32.342Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.251Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.251Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.251Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.251Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T10:17:33.252Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T10:17:33.254Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T10:17:33.255Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T10:17:33.255Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T10:17:33.255Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T10:17:33.256Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T10:17:33.256Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T10:17:33.256Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:17:33.256Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:17:33.257Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:17:33.257Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:17:33.257Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T10:17:33.257Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T10:17:33.258Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:17:33.258Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:17:33.258Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:17:33.258Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:17:33.258Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T10:17:33.259Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T10:17:33.259Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T10:17:33.259Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T10:17:33.259Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:17:33.259Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:17:33.259Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:17:33.260Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:17:33.260Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.260Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.260Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.260Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:17:33.260Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T10:17:36.286Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T10:17:37.836Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T10:17:39.423Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T10:17:41.062Z"}
+{"event":"issue-parked","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/16","ts":"2026-12-21T10:17:42.394Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","costUsd":0.005596,"tokensIn":43107,"tokensOut":203,"detail":"ok:true The SonarQube issue in `src/notifications/template.mjs` has been resolved by changing `NaN` to `Number.NaN` in the `fallbackValue` function. Existing tests have been run and passed.\n\n```javascript\n// src/notifications/template.mjs\nexport function fallbackValue(){ return Number.NaN; }\n```","ts":"2026-12-21T10:18:01.227Z"}
+{"event":"fix-verified","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"Fix verified","ts":"2026-12-21T10:18:01.756Z"}
+{"event":"pr-opened","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"PR opened","ts":"2026-12-21T10:18:10.194Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.028028,\"counts\":{\"heartbeat\":22,\"run-started\":8,\"issue-classified\":92,\"issue-parked\":28,\"fix-refused\":28,\"fix-attempted\":4,\"fix-verified\":4,\"pr-opened\":3,\"run-finished\":2}}","ts":"2026-12-21T10:18:10.212Z"}
+{"event":"heartbeat","detail":"Cycle 4 sleeping","ts":"2026-12-21T10:23:10.383Z"}
+{"event":"heartbeat","detail":"Cycle 4 sleeping","ts":"2026-12-21T10:28:10.487Z"}
+{"event":"heartbeat","detail":"Cycle 4 sleeping","ts":"2026-12-21T10:33:10.589Z"}
+{"event":"heartbeat","detail":"Cycle 4 sleeping","ts":"2026-12-21T10:38:10.693Z"}
+{"event":"heartbeat","detail":"Cycle 4 sleeping","ts":"2026-12-21T10:43:10.796Z"}
+{"event":"heartbeat","detail":"Cycle 4 sleeping","ts":"2026-12-21T10:47:32.149Z"}
+{"event":"heartbeat","detail":"Cycle 5 started","ts":"2026-12-21T10:47:32.152Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T10:47:32.162Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T10:47:32.475Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.721Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.722Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.722Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.722Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T10:47:33.722Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T10:47:33.722Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:47:33.723Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:47:33.724Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:47:33.724Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:47:33.724Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T10:47:33.724Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T10:47:33.724Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T10:47:33.725Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T10:47:33.726Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T10:47:36.872Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T10:47:38.404Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T10:47:40.043Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T10:47:41.577Z"}
+{"event":"issue-parked","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/16","ts":"2026-12-21T10:47:43.218Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/17","ts":"2026-12-21T10:47:44.853Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","costUsd":0.006569,"tokensIn":54130,"tokensOut":232,"detail":"ok:true I have corrected the SonarQube issue in `src/orders/eligibility.mjs` by removing the identical sub-expression in the `&&` operator.\n\nThe file now reads:\n```javascript\nexport function canShip(order){ return order.paid; }\n```\n\nThe tests passed successfully. No further changes were made.","ts":"2026-12-21T10:48:05.343Z"}
+{"event":"fix-verified","issueKey":"AaKTxTcbfV6pZh3a_eUT","detail":"Fix verified","ts":"2026-12-21T10:48:05.935Z"}
+{"event":"pr-opened","issueKey":"AaKTxTcbfV6pZh3a_eUT","detail":"PR opened","ts":"2026-12-21T10:48:14.754Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.034597,\"counts\":{\"heartbeat\":29,\"run-started\":10,\"issue-classified\":115,\"issue-parked\":38,\"fix-refused\":35,\"fix-attempted\":5,\"fix-verified\":5,\"pr-opened\":4,\"run-finished\":3}}","ts":"2026-12-21T10:48:14.774Z"}
+{"event":"heartbeat","detail":"Cycle 5 sleeping","ts":"2026-12-21T10:53:14.962Z"}
+{"event":"heartbeat","detail":"Cycle 5 sleeping","ts":"2026-12-21T10:58:15.065Z"}
+{"event":"heartbeat","detail":"Cycle 5 sleeping","ts":"2026-12-21T11:03:15.166Z"}
+{"event":"heartbeat","detail":"Cycle 5 sleeping","ts":"2026-12-21T11:08:15.267Z"}
+{"event":"heartbeat","detail":"Cycle 5 sleeping","ts":"2026-12-21T11:13:15.369Z"}
+{"event":"heartbeat","detail":"Cycle 5 sleeping","ts":"2026-12-21T11:17:32.256Z"}
+{"event":"heartbeat","detail":"Cycle 6 started","ts":"2026-12-21T11:17:32.264Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T11:17:32.267Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T11:17:32.690Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.317Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.317Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.317Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.317Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T11:17:34.318Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T11:17:34.319Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:17:34.321Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:17:34.322Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:17:34.322Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:17:34.322Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.323Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:17:34.324Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T11:17:37.346Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T11:17:38.991Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T11:17:40.764Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T11:17:42.607Z"}
+{"event":"issue-parked","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/16","ts":"2026-12-21T11:17:44.447Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/17","ts":"2026-12-21T11:17:46.019Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcbfV6pZh3a_eUT","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/18","ts":"2026-12-21T11:17:47.388Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","costUsd":0.005724,"tokensIn":43245,"tokensOut":266,"detail":"ok:true The SonarQube issue in `src/orders/shipping.mjs` was caused by a redundant `else if` condition. I have removed the duplicate condition `else if(weight>10) return 299;`, as the first `if(weight>10)` already handles the case where the weight is greater than 10.\n\nThe fix preserves the original behavior for weights greater than 10 (returning 499) and for weights 10 or less (falling through to return 99). The tests passed successfully.","ts":"2026-12-21T11:18:10.480Z"}
+{"event":"fix-verified","issueKey":"AaKTxTcVfV6pZh3a_eUS","detail":"Fix verified","ts":"2026-12-21T11:18:11.060Z"}
+{"event":"pr-opened","issueKey":"AaKTxTcVfV6pZh3a_eUS","detail":"PR opened","ts":"2026-12-21T11:18:20.567Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.040321,\"counts\":{\"heartbeat\":36,\"run-started\":12,\"issue-classified\":138,\"issue-parked\":49,\"fix-refused\":42,\"fix-attempted\":6,\"fix-verified\":6,\"pr-opened\":5,\"run-finished\":4}}","ts":"2026-12-21T11:18:20.591Z"}
+{"event":"heartbeat","detail":"Cycle 6 sleeping","ts":"2026-12-21T11:23:20.767Z"}
+{"event":"heartbeat","detail":"Cycle 6 sleeping","ts":"2026-12-21T11:28:20.870Z"}
+{"event":"heartbeat","detail":"Cycle 6 sleeping","ts":"2026-12-21T11:33:20.970Z"}
+{"event":"heartbeat","detail":"Cycle 6 sleeping","ts":"2026-12-21T11:38:21.071Z"}
+{"event":"heartbeat","detail":"Cycle 6 sleeping","ts":"2026-12-21T11:43:21.173Z"}
+{"event":"heartbeat","detail":"Cycle 6 sleeping","ts":"2026-12-21T11:47:32.364Z"}
+{"event":"heartbeat","detail":"Cycle 7 started","ts":"2026-12-21T11:47:32.369Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T11:47:32.370Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T11:47:32.843Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T11:47:33.500Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T11:47:33.501Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T11:47:33.502Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T11:47:36.165Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T11:47:37.738Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T11:47:39.647Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T11:47:41.288Z"}
+{"event":"issue-parked","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/16","ts":"2026-12-21T11:47:42.918Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/17","ts":"2026-12-21T11:47:44.352Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcbfV6pZh3a_eUT","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/18","ts":"2026-12-21T11:47:46.094Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcVfV6pZh3a_eUS","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/19","ts":"2026-12-21T11:47:47.629Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","costUsd":0.005598,"tokensIn":43168,"tokensOut":195,"detail":"ok:true The SonarQube issue (javascript:S1534: Duplicate name 'open') in `src/orders/status.mjs` has been resolved by removing the duplicate 'open' key from the `STATUS` object. The tests passed successfully, confirming that the change is behavior-preserving.","ts":"2026-12-21T11:48:07.537Z"}
+{"event":"fix-verified","issueKey":"AaKTxTcffV6pZh3a_eUU","detail":"Fix verified","ts":"2026-12-21T11:48:08.152Z"}
+{"event":"pr-opened","issueKey":"AaKTxTcffV6pZh3a_eUU","detail":"PR opened","ts":"2026-12-21T11:48:17.107Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.045919,\"counts\":{\"heartbeat\":43,\"run-started\":14,\"issue-classified\":161,\"issue-parked\":61,\"fix-refused\":49,\"fix-attempted\":7,\"fix-verified\":7,\"pr-opened\":6,\"run-finished\":5}}","ts":"2026-12-21T11:48:17.125Z"}
+{"event":"heartbeat","detail":"Cycle 7 sleeping","ts":"2026-12-21T11:53:17.269Z"}
+{"event":"heartbeat","detail":"Cycle 7 sleeping","ts":"2026-12-21T11:58:17.371Z"}
+{"event":"heartbeat","detail":"Cycle 7 sleeping","ts":"2026-12-21T12:03:17.472Z"}
+{"event":"heartbeat","detail":"Cycle 7 sleeping","ts":"2026-12-21T12:08:17.573Z"}
+{"event":"heartbeat","detail":"Cycle 7 sleeping","ts":"2026-12-21T12:13:17.676Z"}
+{"event":"heartbeat","detail":"Cycle 7 sleeping","ts":"2026-12-21T12:17:32.467Z"}
+{"event":"heartbeat","detail":"Cycle 8 started","ts":"2026-12-21T12:17:32.472Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T12:17:32.481Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T12:17:32.929Z"}
+{"event":"heartbeat","detail":"Cycle 8 sleeping","ts":"2026-12-21T12:22:35.922Z"}
+{"event":"heartbeat","detail":"Cycle 8 sleeping","ts":"2026-12-21T12:27:36.024Z"}
+{"event":"heartbeat","detail":"Cycle 8 sleeping","ts":"2026-12-21T12:32:36.125Z"}
+{"event":"heartbeat","detail":"Cycle 8 sleeping","ts":"2026-12-21T12:37:36.227Z"}
+{"event":"heartbeat","detail":"Cycle 8 sleeping","ts":"2026-12-21T12:42:36.328Z"}
+{"event":"heartbeat","detail":"Cycle 8 sleeping","ts":"2026-12-21T12:47:32.569Z"}
+{"event":"heartbeat","detail":"Cycle 9 started","ts":"2026-12-21T12:47:32.570Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T12:47:32.574Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T12:47:32.947Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.191Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.191Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.192Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.192Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T12:47:34.192Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T12:47:34.192Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T12:47:34.192Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T12:47:34.193Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T12:47:34.194Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T12:47:34.195Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T12:47:37.229Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T12:47:39.172Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T12:47:40.753Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T12:47:42.305Z"}
+{"event":"issue-parked","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/16","ts":"2026-12-21T12:47:44.166Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/17","ts":"2026-12-21T12:47:45.704Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcbfV6pZh3a_eUT","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/18","ts":"2026-12-21T12:47:47.360Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcVfV6pZh3a_eUS","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/19","ts":"2026-12-21T12:47:49.080Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcffV6pZh3a_eUU","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/20","ts":"2026-12-21T12:47:50.642Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","costUsd":0.006567,"tokensIn":32382,"tokensOut":202,"detail":"ok:true The SonarQube issue (javascript:S1763: Unreachable code) in `src/pricing/discount.mjs` has been resolved by removing the unreachable `console.log` statement. The fix was verified by running `npm test`, which passed.","ts":"2026-12-21T12:48:09.126Z"}
+{"event":"fix-verified","issueKey":"AaKTxTdXfV6pZh3a_eUk","detail":"Fix verified","ts":"2026-12-21T12:48:09.657Z"}
+{"event":"pr-opened","issueKey":"AaKTxTdXfV6pZh3a_eUk","detail":"PR opened","ts":"2026-12-21T12:48:19.106Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.052486000000000005,\"counts\":{\"heartbeat\":57,\"run-started\":18,\"issue-classified\":184,\"issue-parked\":74,\"fix-refused\":56,\"fix-attempted\":8,\"fix-verified\":8,\"pr-opened\":7,\"run-finished\":6}}","ts":"2026-12-21T12:48:19.175Z"}
+{"event":"heartbeat","detail":"Cycle 9 sleeping","ts":"2026-12-21T12:53:19.305Z"}
+{"event":"heartbeat","detail":"Cycle 9 sleeping","ts":"2026-12-21T12:58:19.422Z"}
+{"event":"heartbeat","detail":"Cycle 9 sleeping","ts":"2026-12-21T13:03:19.475Z"}
+{"event":"heartbeat","detail":"Cycle 9 sleeping","ts":"2026-12-21T13:08:19.582Z"}
+{"event":"heartbeat","detail":"Cycle 9 sleeping","ts":"2026-12-21T13:13:19.684Z"}
+{"event":"heartbeat","detail":"Cycle 9 sleeping","ts":"2026-12-21T13:17:32.671Z"}
+{"event":"heartbeat","detail":"Cycle 10 started","ts":"2026-12-21T13:17:32.673Z"}
+{"event":"run-started","detail":"Workflow run started","ts":"2026-12-21T13:17:32.679Z"}
+{"event":"run-started","detail":"Scouting started","ts":"2026-12-21T13:17:33.208Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdgfV6pZh3a_eUm","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.938Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdgfV6pZh3a_eUm","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.938Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdbfV6pZh3a_eUl","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.938Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdbfV6pZh3a_eUl","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.938Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUb","family":"nan-compare","verdict":"SAFE","detail":"Use isNaN() to compare with NaN.","ts":"2026-12-21T13:17:33.938Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc8fV6pZh3a_eUc","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T13:17:33.939Z"}
+{"event":"issue-classified","issueKey":"AaKTxTc4fV6pZh3a_eUa","family":"unused-expression","verdict":"SAFE","detail":"Unused expressions are safe to remove.","ts":"2026-12-21T13:17:33.939Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdAfV6pZh3a_eUd","family":"duplicate-case","verdict":"REFUSE","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T13:17:33.939Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdAfV6pZh3a_eUd","detail":"Duplicate case may intend a different value; human intent needed.","ts":"2026-12-21T13:17:33.939Z"}
+{"event":"issue-classified","issueKey":"AaKTxTczfV6pZh3a_eUZ","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T13:17:33.939Z"}
+{"event":"issue-classified","issueKey":"AaKTxTckfV6pZh3a_eUV","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T13:17:33.939Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcufV6pZh3a_eUY","family":"number-nan","verdict":"SAFE","detail":"Prefer Number.NaN over global NaN.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUW","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUW","detail":"Functions should not always return the same value.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcpfV6pZh3a_eUX","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"fix-refused","issueKey":"AaKTxTcpfV6pZh3a_eUX","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcbfV6pZh3a_eUT","family":"identical-operands","verdict":"SAFE","detail":"Identical sub-expressions are safe to simplify.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcVfV6pZh3a_eUS","family":"duplicate-condition","verdict":"SAFE","detail":"Duplicate conditions are safe to remove.","ts":"2026-12-21T13:17:33.940Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUQ","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUQ","detail":"Functions should not always return the same value.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTaqfV6pZh3a_eUR","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"fix-refused","issueKey":"AaKTxTaqfV6pZh3a_eUR","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTcffV6pZh3a_eUU","family":"duplicate-key","verdict":"SAFE","detail":"Duplicate names are safe to resolve.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdXfV6pZh3a_eUk","family":"unreachable-code","verdict":"SAFE","detail":"Unreachable code is safe to remove.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","verdict":"SAFE","detail":"Use Number.isNaN() for NaN checks.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdMfV6pZh3a_eUg","family":"self-assignment","verdict":"SAFE","detail":"Self-assignment is safe to ignore.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUh","family":"always-same-return","verdict":"REFUSE","detail":"Functions should not always return the same value.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUh","detail":"Functions should not always return the same value.","ts":"2026-12-21T13:17:33.941Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdQfV6pZh3a_eUi","family":"identical-branches","verdict":"REFUSE","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T13:17:33.942Z"}
+{"event":"fix-refused","issueKey":"AaKTxTdQfV6pZh3a_eUi","detail":"Conditional structures must have distinct branches.","ts":"2026-12-21T13:17:33.942Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdIfV6pZh3a_eUf","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.942Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdIfV6pZh3a_eUf","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.942Z"}
+{"event":"issue-classified","issueKey":"AaKTxTdEfV6pZh3a_eUe","family":"sensitive-path","verdict":"PARK","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.942Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdEfV6pZh3a_eUe","detail":"Issues in sensitive components are parked for manual review.","ts":"2026-12-21T13:17:33.942Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUb","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/12","ts":"2026-12-21T13:17:36.483Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc8fV6pZh3a_eUc","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/13","ts":"2026-12-21T13:17:37.914Z"}
+{"event":"issue-parked","issueKey":"AaKTxTc4fV6pZh3a_eUa","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/14","ts":"2026-12-21T13:17:39.145Z"}
+{"event":"issue-parked","issueKey":"AaKTxTczfV6pZh3a_eUZ","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/15","ts":"2026-12-21T13:17:40.353Z"}
+{"event":"issue-parked","issueKey":"AaKTxTckfV6pZh3a_eUV","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/16","ts":"2026-12-21T13:17:41.352Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcufV6pZh3a_eUY","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/17","ts":"2026-12-21T13:17:42.401Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcbfV6pZh3a_eUT","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/18","ts":"2026-12-21T13:17:43.468Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcVfV6pZh3a_eUS","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/19","ts":"2026-12-21T13:17:44.726Z"}
+{"event":"issue-parked","issueKey":"AaKTxTcffV6pZh3a_eUU","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/20","ts":"2026-12-21T13:17:45.841Z"}
+{"event":"issue-parked","issueKey":"AaKTxTdXfV6pZh3a_eUk","detail":"Already has PR: https://github.com/asingh1192/debt-orchard/pull/21","ts":"2026-12-21T13:17:47.231Z"}
+{"event":"fix-attempted","issueKey":"AaKTxTdUfV6pZh3a_eUj","family":"nan-check","costUsd":0.008371,"tokensIn":54094,"tokensOut":221,"detail":"ok:true Fixed the SonarQube issue (javascript:S6679) in `src/pricing/rounding.mjs` by using `Number.isNaN()` instead of `x === x` to check for `NaN`. Verified the change with existing tests, which passed.","ts":"2026-12-21T13:18:13.883Z"}
+{"event":"fix-verified","issueKey":"AaKTxTdUfV6pZh3a_eUj","detail":"Fix verified","ts":"2026-12-21T13:18:14.481Z"}
+{"event":"pr-opened","issueKey":"AaKTxTdUfV6pZh3a_eUj","detail":"PR opened","ts":"2026-12-21T13:18:22.509Z"}
+{"event":"run-finished","detail":"{\"totalCostUsd\":0.06085700000000001,\"counts\":{\"heartbeat\":64,\"run-started\":20,\"issue-classified\":207,\"issue-parked\":88,\"fix-refused\":63,\"fix-attempted\":9,\"fix-verified\":9,\"pr-opened\":8,\"run-finished\":7}}","ts":"2026-12-21T13:18:22.531Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:23:22.705Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:28:22.816Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:33:22.917Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:38:23.019Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:43:23.120Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:48:23.222Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:53:23.323Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T13:58:23.425Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:03:23.526Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:08:23.628Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:13:23.729Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:18:23.829Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:23:35.065Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:28:35.166Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:33:35.267Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:38:35.368Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:43:35.470Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:48:35.571Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:53:35.672Z"}
+{"event":"heartbeat","detail":"Fix cap reached, watching until deadline","ts":"2026-12-21T14:57:31.853Z"}
