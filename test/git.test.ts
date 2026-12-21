@@ -24,6 +24,10 @@ test('withinCaps enforces limits', () => {
   assert.ok(!withinCaps({ files: ['src/a.ts', 'src/b.ts', 'src/c.ts', 'src/d.ts'], totalLines: 10 }).ok);
   assert.ok(!withinCaps({ files: ['src/a.ts'], totalLines: 200 }).ok);
   assert.ok(!withinCaps({ files: ['test/a.test.ts'], totalLines: 10 }).ok);
+  assert.ok(!withinCaps({ files: ['package.json'], totalLines: 2 }).ok);
+  assert.ok(!withinCaps({ files: ['package-lock.json'], totalLines: 2 }).ok);
+  assert.ok(!withinCaps({ files: ['package.json'], totalLines: 2 }).ok);
+  assert.ok(!withinCaps({ files: ['package-lock.json'], totalLines: 2 }).ok);
 });
 
 test('createDraftPr logic', async () => {

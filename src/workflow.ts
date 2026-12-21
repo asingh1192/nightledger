@@ -171,7 +171,7 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
 
       for (const att of prev.attempted) {
         await execFn('git', ['checkout', att.branch], { cwd: targetDir, timeoutMs: 30000 });
-        const proof = await verifyFix({ cwd: targetDir, testCommand: ['npm', 'test'], baseRef: 'main', execFn });
+        const proof = await verifyFix({ cwd: targetDir, testCommand: ['npm', 'test'], baseRef: 'main', execFn, expectedFile: att.issue.component?.split(':').pop() });
 
         if (proof.ok) {
           verified++;

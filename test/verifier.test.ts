@@ -29,6 +29,12 @@ describe('verifyFix', () => {
     assert.ok(proof.reasons.includes('Test file edited: test/test.test.ts'));
   });
 
+  it('rejects when flagged file not changed', async () => {
+    const proof = await verifyFix({ cwd: '.', execFn: fakeExec('1\t1\tsrc/other.ts\n'), expectedFile: 'src/app.ts' });
+    assert.strictEqual(proof.ok, false);
+    assert.ok(proof.reasons.some(r => r.includes('Flagged file not changed')));
+  });
+
   it('should return ok: false when no files changed', async () => {
     const proof = await verifyFix({ cwd: '.', execFn: fakeExec('') });
     assert.strictEqual(proof.ok, false);

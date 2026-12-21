@@ -18,11 +18,13 @@ export async function verifyFix(options: {
   testCommand?: string[];
   baseRef?: string;
   execFn?: ExecFn;
+  expectedFile?: string;
 }): Promise<Proof> {
   const {
     cwd,
     testCommand = ['npm', 'test'],
     baseRef,
+    expectedFile,
     execFn = async (cmd, args, opts) => execFileAsync(cmd, args, { cwd: opts.cwd, timeout: opts.timeoutMs })
   } = options;
 
@@ -36,6 +38,10 @@ export async function verifyFix(options: {
     reasons.push(caps.reason);
   }
 
+  if (expectedFile && !stats.files.includes(expectedFile)) {
+    reasons.push(`Flagged file not changed: ${expectedFile}`);
+  }
+
   if (stats.files.length === 0) {
     reasons.push('No files changed');
   }
@@ -47,7 +53,7 @@ export async function verifyFix(options: {
     reasons.push('Tests failed');
   }
 
-  const ok = testsPassed && caps.ok && stats.files.length > 0;
+  const ok = testsPassed && caps.ok && stats.files.length > 0 && reasons.length === 0;
 
   return {
     ok,

@@ -4,6 +4,8 @@
 
 NightLedger is an automated technical debt orchard manager. It systematically scouts, classifies, fixes, and verifies technical debt in your codebase, ensuring that every automated fix is fully verified before a pull request is created.
 
+Sonar tells you what is wrong. NightLedger decides what is safe to fix, verifies it, and refuses the rest.
+
 ## Omega Agents
 
 - **Scout**: Fetches open issues from SonarQube and classifies them based on risk and safety.
@@ -54,6 +56,10 @@ NightLedger is designed to operate on the `debt-orchard` repository, where debt 
 ## SonarQube
 
 Quality gate passing on main: https://sonarcloud.io/project/overview?id=asingh1192_nightledger
+
+## Run evidence
+
+Six-hour unattended run 2026-12-21 14:17-20:27 IST: 9 verified, 7 refused, 14 parked, 0 failed, $0.0609. Eight new draft PRs opened; the ninth verified fix already had PR #12 from an earlier run. Ledger and report: runs/2026-12-21b/. Fix cap is a deliberate budget guard; after cap, crew heartbeat-watches until deadline.
 
 ## License
 

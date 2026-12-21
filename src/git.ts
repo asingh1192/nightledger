@@ -47,9 +47,13 @@ export function withinCaps(stats: { files: string[]; totalLines: number }): { ok
   if (stats.totalLines > CAPS.maxDiffLines) {
     return { ok: false, reason: `Too many lines: ${stats.totalLines} (max ${CAPS.maxDiffLines})` };
   }
+  const blocked = ['package.json','package-lock.json','yarn.lock','pnpm-lock.yaml','tsconfig.json','.github/','sonar-project.properties'];
   for (const file of stats.files) {
     if (file.includes('test') || file.includes('spec')) {
       return { ok: false, reason: `Test file edited: ${file}` };
+    }
+    if (blocked.some(b => file === b || file.startsWith(b))) {
+      return { ok: false, reason: `Config or lockfile edited: ${file}` };
     }
   }
   return { ok: true, reason: 'Within caps' };

@@ -29,9 +29,9 @@ describe('workflow', () => {
       fetchIssues: async () => {
         fetchCalls++;
         return [
-          { key: '1', message: 'unreachable code', component: 'A', rule: 'R1', severity: 'MAJOR', type: 'CODE' },
-          { key: '2', message: 'not all the same', component: 'A', rule: 'R2', severity: 'MAJOR', type: 'CODE' },
-          { key: '3', message: 'unknown', component: 'A', rule: 'R3', severity: 'MAJOR', type: 'CODE' },
+          { key: '1', message: 'unreachable code', component: 'proj:src/app.ts', rule: 'R1', severity: 'MAJOR', type: 'CODE' },
+          { key: '2', message: 'not all the same', component: 'proj:src/app.ts', rule: 'R2', severity: 'MAJOR', type: 'CODE' },
+          { key: '3', message: 'unknown', component: 'proj:src/app.ts', rule: 'R3', severity: 'MAJOR', type: 'CODE' },
         ] as SonarIssue[];
       },
       runFix: async () => ({ ok: true, finalText: 'fixed', raw: '', costUsd: 0, tokensIn: 0, tokensOut: 0 }),
@@ -70,7 +70,7 @@ describe('workflow', () => {
       runDir,
       fetchIssues: async () => {
         fetchCalls++;
-        return [{ key: '1', message: 'unreachable code', component: 'A', rule: 'R1', severity: 'MAJOR', type: 'CODE' }] as SonarIssue[];
+        return [{ key: '1', message: 'unreachable code', component: 'proj:src/app.ts', rule: 'R1', severity: 'MAJOR', type: 'CODE' }] as SonarIssue[];
       },
       runFix: async () => ({ ok: true, finalText: 'fixed', raw: '', costUsd: 0, tokensIn: 0, tokensOut: 0 }),
       execFn,
