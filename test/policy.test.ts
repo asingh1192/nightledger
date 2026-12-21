@@ -35,9 +35,14 @@ describe('policy.ts', () => {
       ['condition is covered by', 'duplicate-condition'],
       ['identical sub-expressions', 'identical-operands'],
       ['Expected an assignment or function call', 'unused-expression'],
-      ['case duplicates', 'duplicate-case'],
     ];
     for (const [message, family] of cases) assert.strictEqual(familyOf(message), family);
+  });
+
+  it('refuses duplicate-case: intent unknown', () => {
+    const r = classifyIssue({ message: 'This case duplicates the one on line 1' });
+    assert.strictEqual(r.verdict, 'REFUSE');
+    assert.strictEqual(r.family, 'duplicate-case');
   });
 
   it('classifies unknown rules as PARK', () => {

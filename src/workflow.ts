@@ -103,6 +103,11 @@ export function buildNightLedgerWorkflow(deps: NightDeps) {
         const issue = prev.safe[i];
         const branch = branchNameForIssue(issue.key);
         
+        const priorFailures = readLedger(runDir).filter(e => e.issueKey === issue.key && e.detail?.startsWith('Verification failed')).length;
+        if (priorFailures >= CAPS.maxAttemptsPerIssue) {
+          appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: 'Attempt cap reached after verification failures' });
+          continue;
+        }
         const existingPr = await findOpenPr(targetDir, branch, execFn);
         if (existingPr) {
           appendEntry(runDir, { event: 'issue-parked', issueKey: issue.key, detail: 'Already has PR: ' + existingPr });

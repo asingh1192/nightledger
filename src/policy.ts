@@ -28,6 +28,7 @@ const RULES: [needle: string, verdict: Verdict, family: string, reason: string][
   ['always return the same value', 'REFUSE', 'always-same-return', 'Functions should not always return the same value.'],
   ['invalid typeof comparison', 'REFUSE', 'invalid-typeof', 'Invalid typeof comparison detected.'],
   ['prefer number.isnan over isnan', 'REFUSE', 'global-isnan-coercion', 'Prefer Number.isNaN over global isNaN.'],
+  ['case duplicates', 'REFUSE', 'duplicate-case', 'Duplicate case may intend a different value; human intent needed.'],
   ['unreachable code', 'SAFE', 'unreachable-code', 'Unreachable code is safe to remove.'],
   ['is assigned to itself', 'SAFE', 'self-assignment', 'Self-assignment is safe to ignore.'],
   ['use number.isnan() to check', 'SAFE', 'nan-check', 'Use Number.isNaN() for NaN checks.'],
@@ -37,7 +38,6 @@ const RULES: [needle: string, verdict: Verdict, family: string, reason: string][
   ['condition is covered by', 'SAFE', 'duplicate-condition', 'Duplicate conditions are safe to remove.'],
   ['identical sub-expressions', 'SAFE', 'identical-operands', 'Identical sub-expressions are safe to simplify.'],
   ['expected an assignment or function call', 'SAFE', 'unused-expression', 'Unused expressions are safe to remove.'],
-  ['case duplicates', 'SAFE', 'duplicate-case', 'Duplicate switch cases are safe to remove.'],
 ];
 
 export function classifyIssue(issue: SonarIssueLike): Classification {
