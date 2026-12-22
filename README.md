@@ -52,6 +52,7 @@ NightLedger is designed to operate on the `debt-orchard` repository, where debt 
 
 - **Tirion**: Governed coding workflow for automated interventions.
 - **Gemini Flash-Lite**: Model behind Tirion fixes. Classification and verification are deterministic code, no LLM.
+- **Muse**: Planning, code review. Tirion wrote and fixed the code.
 
 ## SonarQube
 
